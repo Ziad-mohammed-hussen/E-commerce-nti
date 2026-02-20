@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stora | Discover Innovation</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/header-footer.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   
+    <div id="header"></div>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-i18n="hero_title">Discover Innovation, <br> Shop with Ease</h1>
+                    <p data-i18n="hero_desc">Explore our curated collection of cutting-edge electronics and stylish accessories. Find your next favorite gadget today.</p>
+                    <a href="products.html" class="btn btn-primary" data-i18n="hero_btn">Shop All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products container">
+            <h2 class="section-title" data-i18n="featured_title">Featured Products</h2>
+            <div class="products-grid" id="featured-grid">
+                <!-- Products will be loaded here via JS -->
+            </div>
+        </section>
+    </main>
+    <div id="footer"></div>
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Update User Icon logic simplified for standalone
+        document.addEventListener('DOMContentLoaded', () => {
+            const userIcon = document.getElementById('user-icon');
+            if (userIcon) {
+                const user = JSON.parse(localStorage.getItem('stora_current_user'));
+                if (user) {
+                    userIcon.innerHTML = `<img src="${user.avatar}" style="width: 30px; height: 30px; border-radius: 50%; vertical-align: middle; border: 2px solid #38bdf8; object-fit: cover;">`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

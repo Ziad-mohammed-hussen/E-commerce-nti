@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="./css/product-details-cart.css">
+    <link rel="stylesheet" href="./css/header-footer.css">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="product-details">
+        
+        <img id="image">
+
+        <div class="info">
+            <h2 id="name" style="font-size: 36px;"></h2>
+            <h3 id="price" style="color: rgb(0, 98, 255);"></h3>
+            <p id="description"></p>
+
+            <h4>Key Features</h4>
+            <ul id="features"></ul>
+            <div class="quantity">
+                <button id="minus">-</button>
+                <span id="qty">1</span>
+                <button id="plus">+</button>
+            </div>
+            <div>
+<button class="cart-details" id="addToCartBtn">Add to Cart</button>
+            </div>
+            <div class="product-m">
+                <p><strong>Category:</strong> <span id="Category"></span></p>
+                <p><strong>SKU:</strong><span id="SKU"></span></p>
+            </div>
+        </div>
+       
+    </div>
+<div class="Related_Products">
+
+    <h2>Related Products</h2>
+    <div id="products"></div>
+
+</div>
+<div id="footer"></div>
+<script src="js/auth.js"></script>
+<script src="js/language.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script src="js/product-details.js"></script>
+</body>
+
+</html>

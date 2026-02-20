@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Stora</title>
+    <link rel="stylesheet" href="./css/dashboard-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="header"></div>
+    <main class="container dashboard-page" style="display: grid; grid-template-columns: 280px 1fr; gap: 40px; margin-top: 40px;">
+        <aside class="dashboard-sidebar">
+            <div class="user-brief">
+                <i class="fas fa-user-shield fa-3x" style="color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h3>Admin Panel</h3>
+            </div>
+            <nav class="dash-nav">
+                <button class="dash-nav-btn active" data-tab="manage-products">
+                    <i class="fas fa-tags"></i> <span data-i18n="admin_products">Products</span>
+                </button>
+                <button class="dash-nav-btn" data-tab="manage-orders">
+                    <i class="fas fa-shopping-cart"></i> <span data-i18n="admin_orders">Orders</span>
+                </button>
+                <button class="dash-nav-btn" data-tab="manage-users">
+                    <i class="fas fa-users"></i> <span data-i18n="admin_users">Users</span>
+                </button>
+                <button class="dash-nav-btn" id="admin-logout-btn" style="margin-top: 20px; color: var(--danger);">
+                    <i class="fas fa-sign-out-alt"></i> <span data-i18n="dash_logout">Logout</span>
+                </button>
+            </nav>
+        </aside>
+
+        <section class="dashboard-content">
+            <div id="manage-products-tab" class="tab-content active">
+                <div class="tab-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 data-i18n="admin_products_title">Products Management</h2>
+                    <button class="btn btn-primary" id="add-product-btn" data-i18n="btn_add_product">Add New Product</button>
+                </div>
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="table_id">ID</th>
+                                <th data-i18n="table_image">Image</th>
+                                <th data-i18n="table_title">Title</th>
+                                <th data-i18n="table_price">Price</th>
+                                <th data-i18n="table_stock">Stock</th>
+                                <th data-i18n="table_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-list">
+                            <!-- Products will be loaded here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="manage-orders-tab" class="tab-content">
+                <h2 data-i18n="admin_orders_title" style="margin-bottom: 20px;">Orders Management</h2>
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="table_id">Order ID</th>
+                                <th data-i18n="table_customer">Customer</th>
+                                <th data-i18n="table_total">Total</th>
+                                <th data-i18n="table_status">Status</th>
+                                <th data-i18n="table_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-list">
+                            <!-- Orders will be loaded here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="manage-users-tab" class="tab-content">
+                <h2 data-i18n="admin_users_title" style="margin-bottom: 20px;">Users Management</h2>
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="table_id">ID</th>
+                                <th data-i18n="table_image">Avatar</th>
+                                <th data-i18n="label_name">Name</th>
+                                <th data-i18n="label_email">Email</th>
+                                <th data-i18n="table_role">Role</th>
+                                <th data-i18n="table_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-list">
+                            <!-- Users will be loaded here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title" data-i18n="modal_add_title">Add Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="prod-id">
+                <div class="form-group">
+                    <label data-i18n="label_prod_title">Title</label>
+                    <input type="text" id="prod-title" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_prod_price">Price</label>
+                    <input type="number" id="prod-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_prod_category">Category</label>
+                    <select id="prod-category" required>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Apparel">Apparel</option>
+                        <option value="Home Goods">Home Goods</option>
+                        <option value="Books">Books</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_prod_stock">Stock</label>
+                    <input type="number" id="prod-stock" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_prod_image">Image URL</label>
+                    <input type="text" id="prod-image" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_prod_desc">Description</label>
+                    <textarea id="prod-desc" rows="4" style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border-color); padding: 10px;"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="close-modal" data-i18n="btn_cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="btn_save_product">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+       <div id="footer"></div>
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+    <script>
+        // Mock authentication for demonstration if not present
+        (function() {
+            if (!localStorage.getItem('stora_current_user')) {
+                const mockAdmin = {
+                    id: 1,
+                    name: "Admin User",
+                    email: "admin@stora.com",
+                    role: "admin",
+                    avatar: "https://i.pravatar.cc/150?u=admin"
+                };
+                localStorage.setItem('stora_current_user', JSON.stringify(mockAdmin));
+            }
+        })();
+    </script>
+    <script src="js/admin-dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
